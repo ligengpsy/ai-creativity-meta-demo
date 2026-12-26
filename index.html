@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; img-src data:">
+<link rel="icon" href="data:,">
+<title>DEMO · Creativity &amp; AI · Synthetic data only</title>
+<link rel="stylesheet" href="./styles.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<div id="demo" role="note">DEMO / Synthetic data only – not research evidence</div>
+<header id="top">
+<h1>Creativity &amp; AI</h1>
+<p class="subtitle">A living network meta-analysis simulator</p>
+<p class="intro">Explore how a three-condition network changes as fictional studies are added. Compare people working alone, AI alone and people working with AI.</p>
+<svg class="emblem" viewBox="0 0 270 155" aria-hidden="true">
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M28 95Q19 80 26 58T64 36Q86 17 109 40L134 67L167 39Q198 16 221 43Q254 58 241 91Q233 119 192 119L74 120Q37 121 28 95Z" fill="#ebf5f8"/>
+<path d="M93 125H177M105 135H165" stroke="#7fb2c7" stroke-width="3"/>
+<g transform="translate(72 77) rotate(-39)">
+<path d="M-16 -26V-51Q0 -58 16 -51V-26" fill="#127c88"/>
+<path d="M-15 -25L-24 6L0 48L24 6L15 -25Z" fill="#18a2ac" stroke="#0a8995" stroke-width="2"/>
+<path d="M0 46V8M-18 -22H18" stroke="#fff5d8" stroke-width="4"/><circle cy="3" r="6" fill="#fff5d8"/>
+</g>
+<g transform="translate(199 73)" stroke="#064874" stroke-width="5">
+<path d="M-20 -40V40M0 -40V40M20 -40V40M-40 -20H40M-40 0H40M-40 20H40"/>
+<rect x="-32" y="-32" width="64" height="64" rx="9" fill="#064874"/>
+<rect x="-22" y="-22" width="44" height="44" rx="5" fill="none" stroke="#fff1d1" stroke-width="2.7"/>
+<path d="M-13 9L-6 -9L1 9M-10 2H-2M10 -9V9" stroke="#fff1d1" stroke-width="4" fill="none"/>
+</g>
+<path d="M102 115Q115 94 132 106T165 110" fill="none" stroke="#127c88" stroke-width="3"/>
+<path d="M133 31Q133 59 155 61Q133 65 133 89Q129 64 111 61Q130 57 133 31Z" fill="#f7c569" stroke="#db9324" stroke-width="1.5"/>
+<path d="M111 26V42M103 34H119M154 13V29M146 21H162" stroke="#0d8f9b" stroke-width="3"/>
+</g></svg>
+<div class="stats" id="totals"></div>
+<nav aria-label="Dashboard"><a href="#pooled">Results</a><a href="#network">Network</a><a href="#forest">Forest</a><a href="#moderators">Moderators</a><a href="#trend">Versions</a><a href="#funnel">Funnel</a><a href="#reports">Reports</a></nav>
+</header>
+<div role="status" id="loading">Checking the synthetic dataset…</div>
+<noscript>Enable JavaScript to explore the synthetic demo.</noscript>
+<main hidden>
+<div id="filters">
+<div class="compact"><span id="current"></span><button id="edit" aria-controls="selectors" aria-expanded="false">Filters</button></div>
+<div id="selectors">
+<label>Version<select id="version"></select></label>
+<label>Model<select id="model"><option value="network">Network</option><option value="iv">Inverse variance</option><option value="equal">Equal weights</option></select></label>
+<label>Include<select id="scope"><option value="all">All designs</option><option value="three">Three conditions</option></select></label>
+<label>Comparison<select id="edge"></select></label>
+</div>
+</div>
+<section id="pooled">
+<h2>Pooled results</h2>
+<p class="caption" id="model-note"></p>
+<div id="results"></div>
+<p class="note">Select a comparison to update the plots and reports. Positive <i>g</i> favours the first condition.</p>
+<div class="actions"><button data-export="results">Results CSV</button><button id="reset">Reset</button></div>
+</section>
+<section id="network">
+<h2>Evidence network</h2>
+<p class="caption" id="net-note"></p>
+<div class="twocol"><div id="diagram"></div><div><h3>Network ranking</h3><div id="rank"></div><p class="note">P-scores describe relative ranking in this simulation.</p></div></div>
+<div id="league"></div>
+<p class="note" id="direct-note"></p>
+<div class="actions"><button data-export="league">Comparisons CSV</button><button data-export="scores">P-scores CSV</button><button data-export="inputs">Network inputs CSV</button></div>
+</section>
+<section id="forest">
+<h2>Interactive forest plot</h2>
+<p id="forest-note" class="caption"></p>
+<div class="actions"><label>Sort <select id="sort"><option value="g">Effect size</option><option value="id">Record</option><option value="se">Precision</option></select></label><button data-export="effects">Effects CSV</button></div>
+<div class="forest">
+<div id="axis"></div>
+<div id="rows" tabindex="0" aria-label="Fictional direct observations"></div>
+<div id="pooled-row"></div>
+</div>
+<p class="note">Squares show direct observations and horizontal lines show simulated 95% intervals. Select a row for its source.</p>
+<div id="detail" aria-live="polite"></div>
+</section>
+<section id="moderators">
+<h2>Moderator analysis</h2>
+<div class="actions"><label>Group by <select id="factor"><option value="domain">Domain</option><option value="measure">Measure</option></select></label><button data-export="levels">Groups CSV</button></div>
+<p class="caption" id="mod-note"></p><div id="levels"></div>
+</section>
+<section id="trend">
+<h2>Cumulative evidence</h2>
+<p class="caption" id="trend-note"></p><div id="trend-plot"></div><div id="history"></div>
+<div class="actions"><button data-export="history">Versions CSV</button></div>
+</section>
+<section id="funnel">
+<h2>Funnel plot</h2><p class="caption" id="funnel-note"></p>
+<div id="funnel-plot"></div><p class="note">The shaded region spans ±1.96 standard errors around the selected estimate.</p>
+</section>
+<section id="reports">
+<h2>Synthetic reports</h2>
+<div class="actions"><input id="search" type="search" aria-label="Filter fictional reports" placeholder="Search title, record ID or domain"><select aria-label="Report scope" id="sources"><option value="edge">Selected comparison</option><option value="all">All comparisons</option></select></div>
+<p class="caption" id="matches" aria-live="polite"></p><div id="refs" tabindex="0" aria-label="Fictional reports"></div>
+<div class="actions"><button data-export="reports">Reports CSV</button></div>
+</section>
+<section id="methods">
+<h2>About this simulation</h2>
+<p>Every title and observation is invented. No people participated. The three versions add fictional records to demonstrate an update. Values and intervals illustrate the interface and support no conclusion about creativity.</p>
+<p>Pairwise summaries use inverse variance or equal weights. The network combines two human-referenced contrasts per three-condition record, accounting for their shared reference. The remaining pair appears in the direct analysis. A comparison of human–AI work with AI alone does not estimate synergy.</p>
+<p>Monthly checks rebuild the same fictional records. They do not search for publications or change the visible version.</p>
+</section>
+</main>
+<footer>DEMO / Synthetic data only – not research evidence &nbsp; <a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

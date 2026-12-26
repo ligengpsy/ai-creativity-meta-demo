@@ -1,0 +1,330 @@
+{
+  "demo": true,
+  "notice": "DEMO / Synthetic data only – not research evidence",
+  "studies": [
+    {
+      "id": "S001",
+      "title": "Synthetic demo S001 · Lantern exercise",
+      "source": "Synthetic record S001",
+      "version": "v1",
+      "three": true,
+      "domain": "Visual",
+      "measure": "Originality"
+    },
+    {
+      "id": "S002",
+      "title": "Synthetic demo S002 · Kite exercise",
+      "source": "Synthetic record S002",
+      "version": "v1",
+      "three": true,
+      "domain": "Verbal",
+      "measure": "Elaboration"
+    },
+    {
+      "id": "S003",
+      "title": "Synthetic demo S003 · Orbit exercise",
+      "source": "Synthetic record S003",
+      "version": "v1",
+      "three": true,
+      "domain": "Spatial",
+      "measure": "Originality"
+    },
+    {
+      "id": "S004",
+      "title": "Synthetic demo S004 · Compass exercise",
+      "source": "Synthetic record S004",
+      "version": "v1",
+      "three": true,
+      "domain": "Visual",
+      "measure": "Elaboration"
+    },
+    {
+      "id": "S005",
+      "title": "Synthetic demo S005 · Ribbon exercise",
+      "source": "Synthetic record S005",
+      "version": "v1",
+      "three": true,
+      "domain": "Verbal",
+      "measure": "Originality"
+    },
+    {
+      "id": "S006",
+      "title": "Synthetic demo S006 · Prism exercise",
+      "source": "Synthetic record S006",
+      "version": "v1",
+      "three": true,
+      "domain": "Spatial",
+      "measure": "Elaboration"
+    },
+    {
+      "id": "S007",
+      "title": "Synthetic demo S007 · Lantern exercise",
+      "source": "Synthetic record S007",
+      "version": "v1",
+      "three": false,
+      "domain": "Visual",
+      "measure": "Originality"
+    },
+    {
+      "id": "S008",
+      "title": "Synthetic demo S008 · Kite exercise",
+      "source": "Synthetic record S008",
+      "version": "v1",
+      "three": false,
+      "domain": "Verbal",
+      "measure": "Elaboration"
+    },
+    {
+      "id": "S009",
+      "title": "Synthetic demo S009 · Orbit exercise",
+      "source": "Synthetic record S009",
+      "version": "v1",
+      "three": false,
+      "domain": "Spatial",
+      "measure": "Originality"
+    },
+    {
+      "id": "S010",
+      "title": "Synthetic demo S010 · Compass exercise",
+      "source": "Synthetic record S010",
+      "version": "v1",
+      "three": false,
+      "domain": "Visual",
+      "measure": "Elaboration"
+    },
+    {
+      "id": "S011",
+      "title": "Synthetic demo S011 · Ribbon exercise",
+      "source": "Synthetic record S011",
+      "version": "v1",
+      "three": false,
+      "domain": "Verbal",
+      "measure": "Originality"
+    },
+    {
+      "id": "S012",
+      "title": "Synthetic demo S012 · Prism exercise",
+      "source": "Synthetic record S012",
+      "version": "v1",
+      "three": false,
+      "domain": "Spatial",
+      "measure": "Elaboration"
+    },
+    {
+      "id": "S013",
+      "title": "Synthetic demo S013 · Lantern exercise",
+      "source": "Synthetic record S013",
+      "version": "v2",
+      "three": true,
+      "domain": "Verbal",
+      "measure": "Elaboration"
+    },
+    {
+      "id": "S014",
+      "title": "Synthetic demo S014 · Kite exercise",
+      "source": "Synthetic record S014",
+      "version": "v2",
+      "three": true,
+      "domain": "Spatial",
+      "measure": "Originality"
+    },
+    {
+      "id": "S015",
+      "title": "Synthetic demo S015 · Orbit exercise",
+      "source": "Synthetic record S015",
+      "version": "v2",
+      "three": true,
+      "domain": "Visual",
+      "measure": "Elaboration"
+    },
+    {
+      "id": "S016",
+      "title": "Synthetic demo S016 · Compass exercise",
+      "source": "Synthetic record S016",
+      "version": "v2",
+      "three": true,
+      "domain": "Verbal",
+      "measure": "Originality"
+    },
+    {
+      "id": "S017",
+      "title": "Synthetic demo S017 · Ribbon exercise",
+      "source": "Synthetic record S017",
+      "version": "v2",
+      "three": true,
+      "domain": "Spatial",
+      "measure": "Elaboration"
+    },
+    {
+      "id": "S018",
+      "title": "Synthetic demo S018 · Prism exercise",
+      "source": "Synthetic record S018",
+      "version": "v2",
+      "three": true,
+      "domain": "Visual",
+      "measure": "Originality"
+    },
+    {
+      "id": "S019",
+      "title": "Synthetic demo S019 · Lantern exercise",
+      "source": "Synthetic record S019",
+      "version": "v2",
+      "three": false,
+      "domain": "Verbal",
+      "measure": "Elaboration"
+    },
+    {
+      "id": "S020",
+      "title": "Synthetic demo S020 · Kite exercise",
+      "source": "Synthetic record S020",
+      "version": "v2",
+      "three": false,
+      "domain": "Spatial",
+      "measure": "Originality"
+    },
+    {
+      "id": "S021",
+      "title": "Synthetic demo S021 · Orbit exercise",
+      "source": "Synthetic record S021",
+      "version": "v2",
+      "three": false,
+      "domain": "Visual",
+      "measure": "Elaboration"
+    },
+    {
+      "id": "S022",
+      "title": "Synthetic demo S022 · Compass exercise",
+      "source": "Synthetic record S022",
+      "version": "v2",
+      "three": false,
+      "domain": "Verbal",
+      "measure": "Originality"
+    },
+    {
+      "id": "S023",
+      "title": "Synthetic demo S023 · Ribbon exercise",
+      "source": "Synthetic record S023",
+      "version": "v2",
+      "three": false,
+      "domain": "Spatial",
+      "measure": "Elaboration"
+    },
+    {
+      "id": "S024",
+      "title": "Synthetic demo S024 · Prism exercise",
+      "source": "Synthetic record S024",
+      "version": "v2",
+      "three": false,
+      "domain": "Visual",
+      "measure": "Originality"
+    },
+    {
+      "id": "S025",
+      "title": "Synthetic demo S025 · Lantern exercise",
+      "source": "Synthetic record S025",
+      "version": "v3",
+      "three": true,
+      "domain": "Spatial",
+      "measure": "Originality"
+    },
+    {
+      "id": "S026",
+      "title": "Synthetic demo S026 · Kite exercise",
+      "source": "Synthetic record S026",
+      "version": "v3",
+      "three": true,
+      "domain": "Visual",
+      "measure": "Elaboration"
+    },
+    {
+      "id": "S027",
+      "title": "Synthetic demo S027 · Orbit exercise",
+      "source": "Synthetic record S027",
+      "version": "v3",
+      "three": true,
+      "domain": "Verbal",
+      "measure": "Originality"
+    },
+    {
+      "id": "S028",
+      "title": "Synthetic demo S028 · Compass exercise",
+      "source": "Synthetic record S028",
+      "version": "v3",
+      "three": true,
+      "domain": "Spatial",
+      "measure": "Elaboration"
+    },
+    {
+      "id": "S029",
+      "title": "Synthetic demo S029 · Ribbon exercise",
+      "source": "Synthetic record S029",
+      "version": "v3",
+      "three": true,
+      "domain": "Visual",
+      "measure": "Originality"
+    },
+    {
+      "id": "S030",
+      "title": "Synthetic demo S030 · Prism exercise",
+      "source": "Synthetic record S030",
+      "version": "v3",
+      "three": true,
+      "domain": "Verbal",
+      "measure": "Elaboration"
+    },
+    {
+      "id": "S031",
+      "title": "Synthetic demo S031 · Lantern exercise",
+      "source": "Synthetic record S031",
+      "version": "v3",
+      "three": false,
+      "domain": "Spatial",
+      "measure": "Originality"
+    },
+    {
+      "id": "S032",
+      "title": "Synthetic demo S032 · Kite exercise",
+      "source": "Synthetic record S032",
+      "version": "v3",
+      "three": false,
+      "domain": "Visual",
+      "measure": "Elaboration"
+    },
+    {
+      "id": "S033",
+      "title": "Synthetic demo S033 · Orbit exercise",
+      "source": "Synthetic record S033",
+      "version": "v3",
+      "three": false,
+      "domain": "Verbal",
+      "measure": "Originality"
+    },
+    {
+      "id": "S034",
+      "title": "Synthetic demo S034 · Compass exercise",
+      "source": "Synthetic record S034",
+      "version": "v3",
+      "three": false,
+      "domain": "Spatial",
+      "measure": "Elaboration"
+    },
+    {
+      "id": "S035",
+      "title": "Synthetic demo S035 · Ribbon exercise",
+      "source": "Synthetic record S035",
+      "version": "v3",
+      "three": false,
+      "domain": "Visual",
+      "measure": "Originality"
+    },
+    {
+      "id": "S036",
+      "title": "Synthetic demo S036 · Prism exercise",
+      "source": "Synthetic record S036",
+      "version": "v3",
+      "three": false,
+      "domain": "Verbal",
+      "measure": "Elaboration"
+    }
+  ]
+}

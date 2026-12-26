@@ -1,0 +1,20 @@
+# Only these demo files belong in this repository.
+*
+!/.gitattributes
+!/.gitignore
+!/.github/
+!/.github/workflows/
+!/.github/workflows/monthly.yml
+!/.github/workflows/pages.yml
+!/README.md
+!/index.html
+!/app.js
+!/styles.css
+!/data/
+!/data/meta.json
+!/data/history.json
+!/data/forest.json
+!/data/studies.json
+!/tools/
+!/tools/build.py
+!/tools/generate.py

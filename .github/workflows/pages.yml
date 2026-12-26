@@ -1,0 +1,62 @@
+name: Synthetic Pages
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      approved_sha:
+        description: 'After review, enter the full main commit SHA to publish the synthetic demo. Leave blank to validate only.'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Recompute synthetic records and assemble allowlisted site
+        run: |
+          python3 -B tools/generate.py --check
+          python3 -B tools/build.py --out _site
+          node --check _site/app.js
+      - name: Check review target
+        if: github.event_name == 'workflow_dispatch' && inputs.approved_sha != ''
+        env:
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+        run: |
+          test "$GITHUB_REF" = "refs/heads/main"
+          test "$APPROVED_SHA" = "$GITHUB_SHA"
+      - name: Package reviewed synthetic build
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.approved_sha == github.sha
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+          retention-days: 1
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.approved_sha == github.sha
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: synthetic-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy reviewed demo
+        id: deployment
+        uses: actions/deploy-pages@v4

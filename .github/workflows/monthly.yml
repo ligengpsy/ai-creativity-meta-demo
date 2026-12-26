@@ -1,0 +1,23 @@
+name: Monthly synthetic dry run
+on:
+  schedule:
+    - cron: '17 4 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Regenerate, compare and test the synthetic build
+        run: |
+          python3 -B tools/generate.py --check
+          python3 -B tools/build.py --out _site
+          node --check _site/app.js
+          echo 'Synthetic check passed. No search or deployment.' >> "$GITHUB_STEP_SUMMARY"
